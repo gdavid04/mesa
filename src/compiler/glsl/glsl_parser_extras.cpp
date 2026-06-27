@@ -863,6 +863,7 @@ static const _mesa_glsl_extension _mesa_glsl_supported_extensions[] = {
    EXT(NV_shader_atomic_float),
    EXT(NV_shader_atomic_int64),
    EXT(NV_shader_noperspective_interpolation),
+   EXT(NV_uniform_buffer_std430_layout),
    EXT(NV_viewport_array2),
    EXT(OVR_multiview),
    EXT(OVR_multiview2),

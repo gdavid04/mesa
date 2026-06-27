@@ -8265,6 +8265,14 @@ ast_interface_block::hir(ir_exec_list *instructions,
     *
     *    "The std430 qualifier is supported only for shader storage blocks;
     *    using std430 on a uniform block will result in a compile-time error."
+    *
+    * From the GL_NV_uniform_buffer_std430_layout spec:
+    *
+    *    "The std430 qualifier is supported for shader storage blocks.
+    *    The std430 qualified is supported for uniform blocks only when the
+    *    NV_uniform_buffer_std430_layout extension is enabled or required;
+    *    otherwise a shader using the std430 qualifier on a uniform block
+    *    will fail to compile."
     */
    ast_type_qualifier allowed_blk_qualifiers;
    allowed_blk_qualifiers.flags.i = 0;
@@ -8286,6 +8294,9 @@ ast_interface_block::hir(ir_exec_list *instructions,
          allowed_blk_qualifiers.flags.q.write_only = 1;
       } else {
          allowed_blk_qualifiers.flags.q.uniform = 1;
+         if (state->NV_uniform_buffer_std430_layout_enable) {
+            allowed_blk_qualifiers.flags.q.std430 = 1;
+         }
       }
    } else if (this->layout.flags.q.pixel_local_storage) {
       allowed_blk_qualifiers.flags.q.pixel_local_storage = 3;

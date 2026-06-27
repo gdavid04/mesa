@@ -957,6 +957,8 @@ struct _mesa_glsl_parse_state {
    bool NV_shader_atomic_int64_warn;
    bool NV_shader_noperspective_interpolation_enable;
    bool NV_shader_noperspective_interpolation_warn;
+   bool NV_uniform_buffer_std430_layout_enable;
+   bool NV_uniform_buffer_std430_layout_warn;
    bool NV_viewport_array2_enable;
    bool NV_viewport_array2_warn;
    bool OVR_multiview_enable;

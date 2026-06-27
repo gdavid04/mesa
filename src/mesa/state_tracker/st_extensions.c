@@ -1342,6 +1342,11 @@ void st_init_extensions(struct pipe_screen *screen,
       extensions->NV_timeline_semaphore = consts->MaxTimelineSemaphoreValueDifference > 0;
    }
 
+   if (extensions->ARB_uniform_buffer_object &&
+       extensions->ARB_enhanced_layouts) {
+      extensions->NV_uniform_buffer_std430_layout = GL_TRUE;
+   }
+
    consts->ForceIntegerTexNearest = options->force_integer_tex_nearest;
 
    consts->ForceExplicitUniformLocZero = options->force_explicit_uniform_loc_zero;

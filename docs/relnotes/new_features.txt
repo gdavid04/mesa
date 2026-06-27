@@ -44,3 +44,4 @@ VK_EXT_shader_tile_image on panvk
 VK_KHR_internally_synchronized_queues on panvk
 VK_KHR_workgroup_memory_explicit_layout on panvk
 VK_EXT_device_memory_report on pvr
+GL_NV_uniform_buffer_std430_layout on drivers supporting GL_ARB_uniform_buffer_object and GL_ARB_enhanced_layouts
